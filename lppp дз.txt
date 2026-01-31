@@ -1,0 +1,88 @@
+
+
+import speech_recognition as sr
+import pyttsx3
+from datetime import datetime
+
+engine = pyttsx3.init()
+engine.setProperty('rate', 150)  # скорость речи
+
+r = sr.Recognizer()
+
+commands_info = {
+    "привет": "поздороваться с ассистентом",
+    "пока": "завершить работу",
+    "время": "узнать текущее время",
+    "погода": "узнать погоду",
+    "помощь": "показать список команд",
+    "help me": "то же самое что помощь"
+}
+
+def say(text):
+    print(f"Ассистент: {text}")
+    engine.say(text)
+    engine.runAndWait()
+
+def listen():
+    with sr.Microphone() as source:
+        print("Слушаю вас...")
+        r.adjust_for_ambient_noise(source)
+        audio = r.listen(source)
+    
+    try:
+        text = r.recognize_google(audio, language="ru-RU")
+        print(f"Вы: {text}")
+        return text.lower()
+    except:
+        say("Не понял что вы сказали")
+        return ""
+
+def help_command():
+    say("Вот все команды которые я понимаю:")
+    for cmd, desc in commands_info.items():
+        print(f"  {cmd} - {desc}")
+        say(f"{cmd}")
+
+def hello():
+    say("Привет! Я ваш голосовой помощник")
+
+def goodbye():
+    say("До свидания! Буду рад помочь снова")
+    exit()
+
+def time_now():
+    now = datetime.now()
+    time_str = now.strftime("%H:%M")
+    say(f"Сейчас {time_str}")
+
+def weather():
+    say("Погода хорошая! Но лучше посмотрите в окно")
+
+def main():
+    say("Привет! Я голосовой ассистент. Скажите 'help me' чтобы узнать что я умею")
+    
+    while True:
+        command = listen()
+        
+        if not command:
+            continue
+        
+        if "help me" in command or "помощь" in command:
+            help_command()
+        elif "привет" in command:
+            hello()
+        elif "пока" in command:
+            goodbye()
+        elif "время" in command:
+            time_now()
+        elif "погода" in command:
+            weather()
+        else:
+            say("Не понял команду. Скажите 'help me' для списка команд")
+
+if name == "main":
+    try:
+        main()
+    except Exception as e:
+        print(f"Ошибка: {e}")
+        input("Нажмите Enter чтобы выйти...")

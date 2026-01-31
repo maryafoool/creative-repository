@@ -1,0 +1,31 @@
+import tkinter as tk
+import time
+import random
+
+root = tk.Tk()
+root.title("VIRUS")
+root.geometry("400*200")
+
+def no_close():
+    pass
+ root.protocol("DELETE_WINDOWS", no_close)
+
+label = tk.label (root, font=("сourier", 12), fg="red")
+label.pack()
+
+tasks = [
+    "Удаляю System20...",
+    "Краду пароли...",
+    "Рассылаю спам...",
+    "Ломаю интернет...",
+    "Включаю вебку..."
+]
+
+for i in range(101):
+    task = random.choice(tasks)
+    label.config(text=f"{task}/Выполнено: ﹛i❵%")
+    root.update()
+    time.sleep(0.05)
+
+ label.config(text="ВСЁ! Комп сломан!")
+ root.mainloop()
